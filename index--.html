@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aretê Engenharia — Apresentação Institucional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --navy:#0b1f3a; --navy2:#132944; --navy3:#1a3558;
+  --gold:#b8952a; --gold2:#d4af50; --gold3:#edd97a;
+  --cream:#faf7f0; --offwhite:#f3ede0; --text:#1a2e45; --muted:#5a7a96;
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'Montserrat', sans-serif; background: var(--cream); color: var(--text); overflow-x: hidden; }
+@keyframes fadeUp { from { opacity:0; transform:translateY(32px); } to { opacity:1; transform:translateY(0); } }
+@keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+/* reveal visível por padrão; JS adiciona will-animate para animar */
+.reveal { opacity:1; transform:translateY(0); transition:opacity 0.7s ease, transform 0.7s ease; }
+.reveal.will-animate { opacity:0; transform:translateY(28px); }
+.reveal.visible { opacity:1; transform:translateY(0); }
+/* NAV */
+nav { position:fixed; top:0; left:0; right:0; z-index:100; background:rgba(11,31,58,0.97); backdrop-filter:blur(12px); border-bottom:1px solid rgba(184,149,42,0.2); padding:0 60px; display:flex; align-items:center; justify-content:space-between; height:64px; }
+.nav-logo { display:flex; align-items:center; gap:14px; text-decoration:none; }
+.nav-logo svg { width:36px; height:36px; }
+.nav-logo-text { font-family:'Cormorant Garamond',serif; font-size:18px; font-weight:700; letter-spacing:4px; color:#fff; }
+.nav-logo-text span { color:var(--gold2); }
+.nav-links { display:flex; gap:32px; list-style:none; }
+.nav-links a { font-size:9px; font-weight:500; letter-spacing:3px; text-transform:uppercase; color:rgba(255,255,255,0.5); text-decoration:none; transition:color 0.2s; }
+.nav-links a:hover { color:var(--gold2); }
+/* HERO */
+.hero { min-height:100vh; background:var(--navy); display:flex; flex-direction:column; justify-content:center; align-items:flex-start; padding:120px 10% 80px; position:relative; overflow:hidden; }
+.hero-grid { position:absolute; inset:0; background-image:linear-gradient(rgba(184,149,42,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(184,149,42,0.04) 1px,transparent 1px); background-size:60px 60px; pointer-events:none; }
+.hero-circle { position:absolute; right:-120px; top:50%; transform:translateY(-50%); width:600px; height:600px; border:1px solid rgba(184,149,42,0.08); border-radius:50%; pointer-events:none; }
+.hero-circle::before { content:''; position:absolute; inset:60px; border:1px solid rgba(184,149,42,0.06); border-radius:50%; }
+.hero-circle::after  { content:''; position:absolute; inset:120px; border:1px solid rgba(184,149,42,0.05); border-radius:50%; }
+.hero-tag { font-size:9px; font-weight:600; letter-spacing:5px; text-transform:uppercase; color:var(--gold2); border:0.5px solid rgba(212,175,80,0.4); padding:7px 18px; margin-bottom:40px; animation:fadeIn 1s ease both; }
+.hero-title { font-family:'Cormorant Garamond',serif; font-size:clamp(52px,7vw,96px); font-weight:700; color:#fff; line-height:1.0; letter-spacing:2px; animation:fadeUp 1s ease 0.2s both; }
+.hero-title span { color:var(--gold2); }
+.hero-title em { font-style:italic; font-weight:300; color:rgba(255,255,255,0.4); font-size:0.65em; display:block; letter-spacing:6px; margin-top:8px; }
+.hero-line { width:80px; height:1px; background:linear-gradient(90deg,var(--gold),transparent); margin:36px 0; animation:fadeIn 1s ease 0.5s both; }
+.hero-desc { font-size:14px; font-weight:300; line-height:1.9; color:rgba(255,255,255,0.55); max-width:520px; animation:fadeUp 1s ease 0.4s both; }
+.hero-scroll { position:absolute; bottom:40px; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:8px; animation:fadeIn 2s ease 1.5s both; }
+.hero-scroll span { font-size:7.5px; letter-spacing:3px; text-transform:uppercase; color:rgba(255,255,255,0.2); }
+.scroll-line { width:1px; height:40px; background:linear-gradient(180deg,rgba(212,175,80,0.6),transparent); }
+/* SEÇÕES */
+section { padding:100px 10%; }
+.section-label { font-size:8.5px; font-weight:600; letter-spacing:5px; text-transform:uppercase; color:var(--gold); margin-bottom:16px; display:flex; align-items:center; gap:14px; }
+.section-label::before { content:''; width:24px; height:1px; background:var(--gold); flex-shrink:0; }
+.section-title { font-family:'Cormorant Garamond',serif; font-size:clamp(34px,4vw,52px); font-weight:700; line-height:1.1; color:var(--navy); margin-bottom:24px; }
+.section-title em { font-style:italic; font-weight:300; color:var(--gold); }
+/* QUEM SOMOS */
+.about { background:var(--cream); }
+.about-grid { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; margin-top:60px; }
+.about-text p { font-size:14px; font-weight:300; line-height:1.95; color:#3a5268; margin-bottom:20px; }
+.about-text p strong { font-weight:600; color:var(--navy); }
+.about-stats { display:grid; grid-template-columns:1fr 1fr; gap:2px; }
+.stat-card { background:var(--navy); padding:36px 28px; position:relative; overflow:hidden; }
+.stat-card::after { content:''; position:absolute; bottom:0; left:0; width:100%; height:2px; background:linear-gradient(90deg,var(--gold),var(--gold3),transparent); }
+.stat-card.gold-card { background:var(--gold); }
+.stat-card.gold-card .stat-num, .stat-card.gold-card .stat-desc { color:var(--navy); }
+.stat-num { font-family:'Cormorant Garamond',serif; font-size:48px; font-weight:700; color:#fff; line-height:1; margin-bottom:8px; }
+.stat-num span { font-size:24px; color:var(--gold2); }
+.stat-card.gold-card .stat-num span { color:var(--navy2); }
+.stat-desc { font-size:10px; font-weight:500; letter-spacing:2px; text-transform:uppercase; color:rgba(255,255,255,0.5); }
+/* MODELO */
+.model { background:var(--navy); position:relative; overflow:hidden; }
+.model::before { content:''; position:absolute; top:-200px; right:-200px; width:500px; height:500px; border:1px solid rgba(184,149,42,0.06); border-radius:50%; pointer-events:none; }
+.model .section-title { color:#fff; }
+.flow-diagram { margin-top:60px; display:flex; align-items:center; justify-content:center; gap:0; flex-wrap:wrap; }
+.flow-node { display:flex; flex-direction:column; align-items:center; text-align:center; }
+.flow-box { width:160px; padding:24px 16px; border:0.5px solid rgba(212,175,80,0.25); background:rgba(255,255,255,0.03); position:relative; transition:background 0.3s; }
+.flow-box:hover { background:rgba(184,149,42,0.08); }
+.flow-box.highlight { border-color:var(--gold2); background:rgba(184,149,42,0.1); }
+.flow-box.highlight::before { content:'ARETÊ'; position:absolute; top:-10px; left:50%; transform:translateX(-50%); font-size:7px; font-weight:700; letter-spacing:3px; color:var(--gold2); background:var(--navy); padding:2px 8px; border:0.5px solid var(--gold2); }
+.flow-icon { font-size:24px; margin-bottom:10px; display:block; }
+.flow-title { font-size:10px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:#fff; margin-bottom:6px; }
+.flow-sub { font-size:10px; font-weight:300; color:rgba(255,255,255,0.4); line-height:1.6; }
+.flow-arrow { display:flex; align-items:center; padding:0 8px; }
+.flow-arrow svg { width:32px; height:16px; }
+/* SERVIÇOS */
+.services { background:var(--offwhite); }
+.services-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; margin-top:60px; }
+.service-card { background:#fff; padding:40px 32px; position:relative; overflow:hidden; transition:transform 0.3s ease; }
+.service-card:hover { transform:translateY(-4px); }
+.service-card::before { content:''; position:absolute; top:0; left:0; width:3px; height:0; background:linear-gradient(180deg,var(--gold),var(--gold3)); transition:height 0.4s ease; }
+.service-card:hover::before { height:100%; }
+.service-num { font-family:'Cormorant Garamond',serif; font-size:48px; font-weight:700; color:rgba(11,31,58,0.06); line-height:1; margin-bottom:20px; }
+.service-icon-wrap { width:44px; height:44px; margin-bottom:20px; }
+.service-icon-wrap svg { width:44px; height:44px; }
+.service-title { font-size:12px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--navy); margin-bottom:14px; }
+.service-desc { font-size:12.5px; font-weight:300; line-height:1.85; color:#4a6070; }
+.service-tag { display:inline-block; margin-top:20px; font-size:8px; font-weight:600; letter-spacing:2.5px; text-transform:uppercase; color:var(--gold); border-bottom:0.5px solid var(--gold); padding-bottom:2px; }
+/* card tech destaque */
+.service-card-tech { grid-column:1/-1; background:var(--navy); padding:0; display:grid; grid-template-columns:200px 1fr; border-top:2px solid var(--gold); transform:none !important; }
+.service-card-tech::before { display:none; }
+.service-card-tech:hover { transform:none !important; }
+.sct-left { padding:44px 36px; border-right:1px solid rgba(212,175,80,0.2); display:flex; flex-direction:column; justify-content:center; }
+.sct-right { padding:44px 48px; }
+.service-card-tech .service-num { color:rgba(212,175,80,0.12); font-size:72px; margin-bottom:16px; }
+.service-card-tech .service-title { color:var(--gold2); font-size:13px; }
+.service-card-tech .service-desc { color:rgba(255,255,255,0.6); font-size:13px; max-width:680px; }
+.service-card-tech .service-tag { color:var(--gold2); border-bottom-color:var(--gold2); margin-right:16px; margin-top:24px; }
+/* TECNOLOGIA */
+.tech { background:var(--navy2); }
+.tech .section-title { color:#fff; }
+.tech-intro { font-size:14px; font-weight:300; line-height:1.9; color:rgba(255,255,255,0.5); max-width:580px; margin-bottom:60px; }
+.tech-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:2px; }
+.tech-card { background:rgba(255,255,255,0.03); border:0.5px solid rgba(212,175,80,0.15); padding:36px 32px; display:flex; gap:24px; align-items:flex-start; transition:background 0.3s; }
+.tech-card:hover { background:rgba(184,149,42,0.06); }
+.tech-icon { width:42px; height:42px; flex-shrink:0; border:0.5px solid rgba(212,175,80,0.3); display:flex; align-items:center; justify-content:center; }
+.tech-icon svg { width:20px; height:20px; }
+.tech-content h4 { font-size:11px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:var(--gold2); margin-bottom:10px; }
+.tech-content p { font-size:12.5px; font-weight:300; line-height:1.8; color:rgba(255,255,255,0.45); }
+.tech-highlight { margin-top:2px; background:linear-gradient(135deg,var(--gold) 0%,var(--navy) 100%); padding:48px 40px; grid-column:1/-1; display:flex; align-items:center; justify-content:space-between; gap:40px; }
+.tech-highlight h3 { font-family:'Cormorant Garamond',serif; font-size:32px; font-weight:700; color:var(--navy); line-height:1.2; max-width:400px; }
+.tech-highlight p { font-size:13px; font-weight:400; line-height:1.8; color:rgba(11,31,58,0.7); max-width:380px; }
+/* SÓCIOS */
+.partners { background:var(--cream); }
+.partners-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; margin-top:60px; }
+.partner-card { background:#fff; overflow:hidden; }
+.partner-top { background:var(--navy); padding:48px 32px 36px; position:relative; overflow:hidden; text-align:center; }
+.partner-top::before { content:''; position:absolute; bottom:-40px; left:50%; transform:translateX(-50%); width:160px; height:160px; border:1px solid rgba(184,149,42,0.1); border-radius:50%; }
+.partner-avatar { width:80px; height:80px; border-radius:50%; border:2px solid var(--gold); background:var(--navy3); display:flex; align-items:center; justify-content:center; margin:0 auto 20px; font-family:'Cormorant Garamond',serif; font-size:28px; font-weight:700; color:var(--gold2); position:relative; z-index:1; }
+.partner-name { font-family:'Cormorant Garamond',serif; font-size:26px; font-weight:700; color:#fff; letter-spacing:1px; position:relative; z-index:1; }
+.partner-role { font-size:8.5px; font-weight:500; letter-spacing:3px; text-transform:uppercase; color:var(--gold2); margin-top:8px; position:relative; z-index:1; }
+.partner-body { padding:32px; }
+.partner-body p { font-size:12.5px; font-weight:300; line-height:1.85; color:#4a6070; margin-bottom:24px; }
+.partner-tags { display:flex; flex-wrap:wrap; gap:6px; }
+.tag { font-size:8px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:var(--navy); border:0.5px solid rgba(11,31,58,0.2); padding:5px 10px; }
+/* DIFERENCIAIS */
+.diff { background:var(--offwhite); }
+.diff-grid { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:start; margin-top:60px; }
+.diff-list { display:flex; flex-direction:column; gap:2px; }
+.diff-item { background:#fff; padding:28px 28px 28px 24px; display:flex; gap:20px; align-items:flex-start; border-left:2px solid transparent; transition:border-color 0.3s; }
+.diff-item:hover { border-left-color:var(--gold); }
+.diff-dot { width:8px; height:8px; border-radius:50%; background:var(--gold); flex-shrink:0; margin-top:5px; }
+.diff-item h4 { font-size:11px; font-weight:600; letter-spacing:1.5px; text-transform:uppercase; color:var(--navy); margin-bottom:8px; }
+.diff-item p { font-size:12px; font-weight:300; line-height:1.75; color:#4a6070; }
+.diff-visual { background:var(--navy); padding:52px 44px; display:flex; flex-direction:column; justify-content:center; min-height:400px; position:relative; overflow:hidden; }
+.diff-visual::before { content:''; position:absolute; right:-60px; bottom:-60px; width:240px; height:240px; border:1px solid rgba(184,149,42,0.08); border-radius:50%; }
+.diff-visual blockquote { font-family:'Cormorant Garamond',serif; font-size:28px; font-weight:400; font-style:italic; color:#fff; line-height:1.5; margin-bottom:24px; position:relative; }
+.diff-visual blockquote::before { content:'"'; font-size:80px; color:var(--gold); line-height:0; position:absolute; top:20px; left:-12px; opacity:0.3; }
+.diff-visual cite { font-size:9px; font-weight:500; letter-spacing:3px; text-transform:uppercase; color:var(--gold2); font-style:normal; }
+/* CTA */
+.cta { background:var(--navy); padding:120px 10%; text-align:center; position:relative; overflow:hidden; }
+.cta::before { content:'ARETÊ'; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); font-family:'Cormorant Garamond',serif; font-size:280px; font-weight:700; color:rgba(255,255,255,0.015); white-space:nowrap; pointer-events:none; letter-spacing:20px; }
+.cta .section-label { justify-content:center; }
+.cta .section-label::before { display:none; }
+.cta .section-title { color:#fff; text-align:center; }
+.cta-sub { font-size:14px; font-weight:300; color:rgba(255,255,255,0.45); margin:0 auto 56px; max-width:500px; line-height:1.9; }
+.cta-btn { display:inline-block; padding:18px 52px; border:1px solid var(--gold2); font-size:10px; font-weight:600; letter-spacing:4px; text-transform:uppercase; color:var(--gold2); text-decoration:none; transition:all 0.3s; position:relative; overflow:hidden; }
+.cta-btn::before { content:''; position:absolute; inset:0; background:var(--gold); transform:translateX(-100%); transition:transform 0.3s ease; z-index:-1; }
+.cta-btn:hover { color:var(--navy); }
+.cta-btn:hover::before { transform:translateX(0); }
+/* FOOTER */
+footer { background:#060f1c; padding:40px 10%; display:flex; justify-content:space-between; align-items:center; border-top:1px solid rgba(184,149,42,0.15); }
+.footer-logo { display:flex; align-items:center; gap:12px; }
+.footer-name { font-family:'Cormorant Garamond',serif; font-size:16px; font-weight:700; letter-spacing:4px; color:rgba(255,255,255,0.6); }
+.footer-name span { color:var(--gold); }
+.footer-copy { font-size:9px; letter-spacing:2px; color:rgba(255,255,255,0.2); text-transform:uppercase; }
+.footer-tagline { font-size:9px; letter-spacing:2px; color:rgba(255,255,255,0.2); text-transform:uppercase; font-style:italic; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#hero">
+    <svg viewBox="0 0 40 40" fill="none"><polygon points="20,4 36,34 4,34" fill="none" stroke="white" stroke-width="2.2" stroke-linejoin="round"/><line x1="12" y1="24" x2="28" y2="24" stroke="#d4af50" stroke-width="2.2" stroke-linecap="round"/><circle cx="20" cy="18" r="3" fill="#d4af50"/></svg>
+    <span class="nav-logo-text">ARETÊ <span>ENG.</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">Quem Somos</a></li>
+    <li><a href="#model">Modelo</a></li>
+    <li><a href="#services">Serviços</a></li>
+    <li><a href="#tech">Tecnologia</a></li>
+    <li><a href="#partners">Sócios</a></li>
+    <li><a href="#cta">Contato</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-circle"></div>
+  <div class="hero-tag">Apresentação Institucional · 2026</div>
+  <h1 class="hero-title">ARETÊ<span>ENGENHARIA</span><em>Excelência em Saneamento</em></h1>
+  <div class="hero-line"></div>
+  <p class="hero-desc">Gerenciamento completo de obras de saneamento com equipe especializada, tecnologia própria e visão de excelência — do planejamento à entrega.</p>
+  <div class="hero-scroll"><div class="scroll-line"></div><span>Scroll</span></div>
+</section>
+
+<section class="about" id="about">
+  <div class="reveal">
+    <div class="section-label">Quem Somos</div>
+    <h2 class="section-title">Uma empresa fundada<br>na <em>excelência técnica</em></h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>A <strong>Aretê Engenharia</strong> é uma empresa especializada em gerenciamento total de obras de saneamento. O nome vem do grego <em>ἀρετή</em> — excelência, virtude, o melhor de si —, e é exatamente esse padrão que norteamos em cada projeto.</p>
+      <p>Nascemos da experiência acumulada de três sócios com trajetória sólida no setor de saneamento, reunindo competências complementares em <strong>gestão de obras, planejamento, tecnologia, geoprocessamento e segurança do trabalho</strong>.</p>
+      <p>Atuamos como elo estratégico entre a contratante (construtora) e a execução da obra, garantindo conformidade, qualidade, prazo e segurança em cada etapa do processo.</p>
+    </div>
+    <div class="about-stats reveal">
+      <div class="stat-card"><div class="stat-num">3<span>+</span></div><div class="stat-desc">Sócios especialistas</div></div>
+      <div class="stat-card gold-card"><div class="stat-num">360<span>°</span></div><div class="stat-desc">Gestão de obra completa</div></div>
+      <div class="stat-card"><div class="stat-num">01</div><div class="stat-desc">Sistemas próprios de gestão</div></div>
+      <div class="stat-card"><div class="stat-num" style="font-size:28px;padding-top:8px;">SANEA<span style="font-size:16px;">MENTO</span></div><div class="stat-desc">Foco exclusivo no setor</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="model" id="model">
+  <div class="reveal">
+    <div class="section-label" style="color:var(--gold2);">Modelo de Negócio</div>
+    <h2 class="section-title">Como <em>atuamos</em></h2>
+  </div>
+  <div class="flow-diagram reveal">
+    <div class="flow-node"><div class="flow-box"><span class="flow-icon">🏛️</span><div class="flow-title">Contratante</div><div class="flow-sub">SABESP ou outra empresa de saneamento</div></div></div>
+    <div class="flow-arrow"><svg viewBox="0 0 32 16" fill="none"><line x1="0" y1="8" x2="24" y2="8" stroke="rgba(212,175,80,0.5)" stroke-width="1"/><polyline points="18,3 26,8 18,13" stroke="rgba(212,175,80,0.5)" stroke-width="1" fill="none"/></svg></div>
+    <div class="flow-node"><div class="flow-box"><span class="flow-icon">🏗️</span><div class="flow-title">Construtora</div><div class="flow-sub">Executa a obra de saneamento na cidade</div></div></div>
+    <div class="flow-arrow"><svg viewBox="0 0 32 16" fill="none"><line x1="0" y1="8" x2="24" y2="8" stroke="rgba(212,175,80,0.9)" stroke-width="1.5"/><polyline points="18,3 26,8 18,13" stroke="rgba(212,175,80,0.9)" stroke-width="1.5" fill="none"/></svg></div>
+    <div class="flow-node"><div class="flow-box highlight"><span class="flow-icon">⚙️</span><div class="flow-title" style="color:var(--gold2)">Aretê Eng.</div><div class="flow-sub" style="color:rgba(255,255,255,0.6)">Gerenciamento total da obra</div></div></div>
+    <div class="flow-arrow"><svg viewBox="0 0 32 16" fill="none"><line x1="0" y1="8" x2="24" y2="8" stroke="rgba(212,175,80,0.5)" stroke-width="1"/><polyline points="18,3 26,8 18,13" stroke="rgba(212,175,80,0.5)" stroke-width="1" fill="none"/></svg></div>
+    <div class="flow-node"><div class="flow-box"><span class="flow-icon">✅</span><div class="flow-title">Resultado</div><div class="flow-sub">Obra entregue com qualidade, prazo e segurança</div></div></div>
+  </div>
+  <p style="text-align:center;margin-top:32px;font-size:12px;font-weight:300;color:rgba(255,255,255,0.3);letter-spacing:1px;" class="reveal">A Aretê é contratada pela construtora para assumir o gerenciamento completo — protegendo todas as partes e garantindo a qualidade da entrega final.</p>
+</section>
+
+<section class="services" id="services">
+  <div class="reveal">
+    <div class="section-label">O que Oferecemos</div>
+    <h2 class="section-title">Serviços <em>integrados</em><br>de gerenciamento</h2>
+  </div>
+  <div class="services-grid">
+
+    <div class="service-card reveal">
+      <div class="service-num">01</div>
+      <svg class="service-icon-wrap" viewBox="0 0 44 44" fill="none"><rect x="6" y="8" width="32" height="28" rx="2" stroke="#0b1f3a" stroke-width="1.5"/><line x1="6" y1="16" x2="38" y2="16" stroke="#b8952a" stroke-width="1.5"/><line x1="14" y1="8" x2="14" y2="16" stroke="#0b1f3a" stroke-width="1.5"/><line x1="30" y1="8" x2="30" y2="16" stroke="#0b1f3a" stroke-width="1.5"/><rect x="12" y="21" width="8" height="6" rx="1" fill="#b8952a" opacity="0.6"/><rect x="24" y="21" width="8" height="6" rx="1" fill="#0b1f3a" opacity="0.15"/><rect x="12" y="30" width="20" height="2" rx="1" fill="#0b1f3a" opacity="0.15"/></svg>
+      <div class="service-title">Gerenciamento de Obras</div>
+      <p class="service-desc">Coordenação completa da obra desde o planejamento inicial até a entrega final, com controle rigoroso de prazos, recursos e qualidade em todas as etapas.</p>
+      <span class="service-tag">Core Business</span>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-num">02</div>
+      <svg class="service-icon-wrap" viewBox="0 0 44 44" fill="none"><polygon points="22,6 38,34 6,34" stroke="#0b1f3a" stroke-width="1.5" fill="none" stroke-linejoin="round"/><line x1="14" y1="24" x2="30" y2="24" stroke="#b8952a" stroke-width="1.5" stroke-linecap="round"/><circle cx="22" cy="18" r="3" fill="#b8952a"/></svg>
+      <div class="service-title">Planejamento & Controle</div>
+      <p class="service-desc">Cronogramas detalhados, análise de riscos, relatórios de progresso e indicadores de desempenho para que a construtora tenha total visibilidade da obra.</p>
+      <span class="service-tag">Planejamento</span>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-num">03</div>
+      <svg class="service-icon-wrap" viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="14" stroke="#0b1f3a" stroke-width="1.5"/><circle cx="22" cy="22" r="5" fill="#b8952a" opacity="0.7"/><line x1="22" y1="8" x2="22" y2="14" stroke="#0b1f3a" stroke-width="1.5" stroke-linecap="round"/><line x1="22" y1="30" x2="22" y2="36" stroke="#0b1f3a" stroke-width="1.5" stroke-linecap="round"/><line x1="8" y1="22" x2="14" y2="22" stroke="#0b1f3a" stroke-width="1.5" stroke-linecap="round"/><line x1="30" y1="22" x2="36" y2="22" stroke="#0b1f3a" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <div class="service-title">Geoprocessamento</div>
+      <p class="service-desc">Mapeamento, análise espacial e georreferenciamento das redes de saneamento com tecnologias de SIG aplicadas diretamente ao controle da obra.</p>
+      <span class="service-tag">Geotecnologia</span>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-num">04</div>
+      <svg class="service-icon-wrap" viewBox="0 0 44 44" fill="none"><path d="M22 8 L34 14 L34 26 C34 32 28 37 22 39 C16 37 10 32 10 26 L10 14 Z" stroke="#0b1f3a" stroke-width="1.5" fill="none"/><polyline points="16,22 20,26 28,18" stroke="#b8952a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+      <div class="service-title">Engenharia de Segurança</div>
+      <p class="service-desc">Gestão completa de SST (Saúde e Segurança do Trabalho) para os técnicos e equipes da construtora, assegurando conformidade com normas e proteção dos trabalhadores.</p>
+      <span class="service-tag">SST & NRs</span>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-num">05</div>
+      <svg class="service-icon-wrap" viewBox="0 0 44 44" fill="none"><rect x="8" y="10" width="28" height="20" rx="2" stroke="#0b1f3a" stroke-width="1.5"/><line x1="8" y1="17" x2="36" y2="17" stroke="#b8952a" stroke-width="1"/><rect x="12" y="21" width="5" height="5" rx="0.5" fill="#b8952a" opacity="0.5"/><rect x="20" y="21" width="5" height="5" rx="0.5" fill="#0b1f3a" opacity="0.2"/><rect x="28" y="21" width="5" height="5" rx="0.5" fill="#0b1f3a" opacity="0.2"/><line x1="22" y1="30" x2="22" y2="36" stroke="#0b1f3a" stroke-width="1.5"/><line x1="14" y1="36" x2="30" y2="36" stroke="#0b1f3a" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <div class="service-title">Gestão da Qualidade</div>
+      <p class="service-desc">Controle e registro sistemático de qualidade em todas as frentes da obra, com rastreabilidade de materiais, ensaios e não-conformidades.</p>
+      <span class="service-tag">Qualidade</span>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-num">06</div>
+      <svg class="service-icon-wrap" viewBox="0 0 44 44" fill="none"><rect x="10" y="8" width="24" height="28" rx="2" stroke="#0b1f3a" stroke-width="1.5"/><line x1="15" y1="16" x2="29" y2="16" stroke="#b8952a" stroke-width="1.5" stroke-linecap="round"/><line x1="15" y1="21" x2="29" y2="21" stroke="#0b1f3a" stroke-width="1" stroke-linecap="round" opacity="0.4"/><line x1="15" y1="26" x2="24" y2="26" stroke="#0b1f3a" stroke-width="1" stroke-linecap="round" opacity="0.4"/><circle cx="32" cy="32" r="6" fill="#0b1f3a"/><line x1="32" y1="29" x2="32" y2="35" stroke="#b8952a" stroke-width="1.5" stroke-linecap="round"/><line x1="29" y1="32" x2="35" y2="32" stroke="#b8952a" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <div class="service-title">Relatórios & Documentação</div>
+      <p class="service-desc">Elaboração de relatórios técnicos, diários de obra, as-builts e toda a documentação exigida pelo contratante com precisão e organização digital.</p>
+      <span class="service-tag">Documentação</span>
+    </div>
+
+    <!-- SERVIÇO DESTAQUE: TECNOLOGIA -->
+    <div class="service-card service-card-tech reveal">
+      <div class="sct-left">
+        <div class="service-num">07</div>
+        <svg viewBox="0 0 44 44" fill="none" style="width:52px;height:52px;">
+          <rect x="4" y="8" width="36" height="24" rx="2" stroke="#d4af50" stroke-width="1.5"/>
+          <polyline points="10,22 15,16 20,20 26,13 32,17" stroke="#d4af50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M36,10 C36,10 41,15 41,18 C41,20.2 38.8,22 36,22 C33.2,22 31,20.2 31,18 C31,15 36,10 36,10Z" fill="none" stroke="#b8952a" stroke-width="1.3"/>
+          <line x1="18" y1="32" x2="26" y2="32" stroke="#d4af50" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="22" y1="32" x2="22" y2="38" stroke="#d4af50" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="14" y1="38" x2="30" y2="38" stroke="#d4af50" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="sct-right">
+        <div class="service-title">Desenvolvimento de Tecnologias para Saneamento</div>
+        <p class="service-desc">Criamos sistemas e ferramentas digitais desenvolvidos especificamente para as demandas do setor de saneamento. Da concepção à implantação, desenvolvemos plataformas de gestão de dados de obra, aplicativos de campo para coleta e controle de qualidade, painéis de indicadores em tempo real e integrações com ferramentas de geoprocessamento — soluções construídas a partir da nossa experiência direta em campo, que não existem no mercado convencional.</p>
+        <div>
+          <span class="service-tag">Sistemas Próprios</span>
+          <span class="service-tag">Apps de Campo</span>
+          <span class="service-tag">Integração GIS</span>
+          <span class="service-tag">Dashboards</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="tech" id="tech">
+  <div class="reveal">
+    <div class="section-label" style="color:var(--gold2);">Tecnologia</div>
+    <h2 class="section-title">Inovação a serviço<br>da <em>engenharia</em></h2>
+  </div>
+  <p class="tech-intro reveal">A Aretê não é uma empresa de gerenciamento comum. Desenvolvemos sistemas próprios para atender as demandas específicas do saneamento — porque acreditamos que tecnologia bem aplicada é o maior diferencial competitivo da engenharia moderna.</p>
+  <div class="tech-grid">
+    <div class="tech-card reveal">
+      <div class="tech-icon"><svg viewBox="0 0 20 20" fill="none"><rect x="2" y="3" width="16" height="12" rx="1" stroke="#d4af50" stroke-width="1.2"/><line x1="2" y1="8" x2="18" y2="8" stroke="#d4af50" stroke-width="0.8" opacity="0.5"/><rect x="4" y="10" width="3" height="3" rx="0.3" fill="#d4af50" opacity="0.6"/><rect x="9" y="10" width="3" height="3" rx="0.3" fill="#d4af50" opacity="0.3"/><rect x="14" y="10" width="3" height="3" rx="0.3" fill="#d4af50" opacity="0.3"/></svg></div>
+      <div class="tech-content"><h4>Sistema de Gestão de Dados</h4><p>Plataforma própria para centralização, controle e visualização de todos os dados da obra em tempo real — desde medições até registros fotográficos georreferenciados.</p></div>
+    </div>
+    <div class="tech-card reveal">
+      <div class="tech-icon"><svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7" stroke="#d4af50" stroke-width="1.2"/><circle cx="10" cy="10" r="3" fill="#d4af50" opacity="0.4"/><line x1="10" y1="3" x2="10" y2="6" stroke="#d4af50" stroke-width="1.2" stroke-linecap="round"/><line x1="10" y1="14" x2="10" y2="17" stroke="#d4af50" stroke-width="1.2" stroke-linecap="round"/><line x1="3" y1="10" x2="6" y2="10" stroke="#d4af50" stroke-width="1.2" stroke-linecap="round"/><line x1="14" y1="10" x2="17" y2="10" stroke="#d4af50" stroke-width="1.2" stroke-linecap="round"/></svg></div>
+      <div class="tech-content"><h4>Geoprocessamento Integrado</h4><p>Integração de ferramentas SIG ao fluxo de trabalho da obra — mapeamento de redes, análise de interferências e controle de execução por segmento georreferenciado.</p></div>
+    </div>
+    <div class="tech-card reveal">
+      <div class="tech-icon"><svg viewBox="0 0 20 20" fill="none"><polyline points="2,14 6,8 10,11 14,5 18,9" stroke="#d4af50" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="5" r="1.5" fill="#d4af50"/></svg></div>
+      <div class="tech-content"><h4>Controle de Qualidade Digital</h4><p>Sistema de checklists, registros de ensaios e rastreabilidade de não-conformidades — tudo digital, auditável e exportável para o contratante em tempo real.</p></div>
+    </div>
+    <div class="tech-card reveal">
+      <div class="tech-icon"><svg viewBox="0 0 20 20" fill="none"><rect x="3" y="4" width="14" height="12" rx="1" stroke="#d4af50" stroke-width="1.2"/><line x1="7" y1="4" x2="7" y2="16" stroke="#d4af50" stroke-width="0.8" opacity="0.4"/><line x1="3" y1="10" x2="17" y2="10" stroke="#d4af50" stroke-width="0.8" opacity="0.4"/><rect x="8.5" y="6" width="4" height="3" rx="0.3" fill="#d4af50" opacity="0.5"/></svg></div>
+      <div class="tech-content"><h4>Dashboards de Obra</h4><p>Painéis visuais com indicadores de avanço físico, financeiro e de segurança — apresentados de forma clara para gestores da construtora e do contratante.</p></div>
+    </div>
+    <div class="tech-highlight reveal">
+      <h3>Sistemas desenvolvidos especificamente para o saneamento</h3>
+      <p>Não usamos soluções genéricas. Nossas ferramentas foram criadas do zero para as necessidades reais de obras de saneamento — pela nossa equipe, para os nossos projetos.</p>
+    </div>
+  </div>
+</section>
+
+<section class="partners" id="partners">
+  <div class="reveal">
+    <div class="section-label">A Equipe</div>
+    <h2 class="section-title">Os três <em>sócios fundadores</em></h2>
+  </div>
+  <div class="partners-grid">
+    <div class="partner-card reveal">
+      <div class="partner-top"><div class="partner-avatar">B</div><div class="partner-name">Bento</div><div class="partner-role">Sócio Fundador</div></div>
+      <div class="partner-body">
+        <p>Especialista em gestão e execução de obras de saneamento com sólida trajetória na coordenação de projetos de alta complexidade. Atuando como elo estratégico na interface com contratantes, aliando o rigor técnico da Engenharia Civil à expertise em Segurança do Trabalho para garantir excelência operacional e conformidade técnica.</p>
+        <div class="partner-tags"><span class="tag">Gestão de Obras</span><span class="tag">SST</span><span class="tag">Contratos</span></div>
+      </div>
+    </div>
+    <div class="partner-card reveal">
+      <div class="partner-top"><div class="partner-avatar">J</div><div class="partner-name">Janio</div><div class="partner-role">Sócio Fundador</div></div>
+      <div class="partner-body">
+        <p>Especialista reconhecido pela precisão técnica e qualidade operacional. Atua na coordenação estratégica de tecnologia e conformidade, pautando sua gestão pelo cumprimento estrito das normas técnicas e pela garantia da excelência em cada entrega.</p>
+        <div class="partner-tags"><span class="tag">Qualidade</span><span class="tag">Tecnologia</span><span class="tag">Processos</span></div>
+      </div>
+    </div>
+    <div class="partner-card reveal">
+      <div class="partner-top"><div class="partner-avatar">Jr</div><div class="partner-name">Junior</div><div class="partner-role">Sócio Fundador</div></div>
+      <div class="partner-body">
+        <p>Estrategista de infraestrutura focado em planejamento de precisão e governança de dados. À frente do desenvolvimento de sistemas e geotecnologias, atua na digitalização dos processos construtivos, garantindo que a tecnologia seja o motor da eficiência e do controle técnico no Saneamento.</p>
+        <div class="partner-tags"><span class="tag">Planejamento</span><span class="tag">Geoprocessamento</span><span class="tag">Controle</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="diff" id="diff">
+  <div class="reveal">
+    <div class="section-label">Por que a Aretê</div>
+    <h2 class="section-title">Nossos <em>diferenciais</em></h2>
+  </div>
+  <div class="diff-grid">
+    <div class="diff-list">
+      <div class="diff-item reveal"><div class="diff-dot"></div><div><h4>Equipe sênior desde o primeiro dia</h4><p>Os três sócios atuam diretamente em todos os projetos — sem intermediários, sem terceirização de responsabilidade técnica.</p></div></div>
+      <div class="diff-item reveal"><div class="diff-dot"></div><div><h4>Tecnologia proprietária</h4><p>Sistemas desenvolvidos internamente para o gerenciamento de dados e qualidade — soluções que não existem no mercado e que entregamos junto com a gestão.</p></div></div>
+      <div class="diff-item reveal"><div class="diff-dot"></div><div><h4>Foco exclusivo em saneamento</h4><p>Não somos generalistas. Toda nossa estrutura, processos e conhecimento foram construídos especificamente para obras de saneamento e infraestrutura hídrica.</p></div></div>
+      <div class="diff-item reveal"><div class="diff-dot"></div><div><h4>Gestão 360° — da segurança ao geo</h4><p>Entregamos um pacote completo: gerenciamento, planejamento, qualidade, geoprocessamento e engenharia de segurança — em um único contrato, uma única equipe.</p></div></div>
+      <div class="diff-item reveal"><div class="diff-dot"></div><div><h4>Transparência total com o contratante</h4><p>Relatórios claros, dashboards acessíveis e comunicação direta — para que a construtora e a contratante tenham sempre visibilidade completa do andamento da obra.</p></div></div>
+    </div>
+    <div class="diff-visual reveal">
+      <blockquote>A excelência não é um ato, mas um hábito — construído com método, tecnologia e compromisso em cada obra.</blockquote>
+      <cite>— Aretê Engenharia · Missão</cite>
+      <div style="margin-top:48px;display:flex;flex-direction:column;gap:16px;">
+        <div style="display:flex;align-items:center;gap:12px;"><div style="width:32px;height:1px;background:var(--gold);"></div><span style="font-size:10px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.4);">Gerenciamento</span></div>
+        <div style="display:flex;align-items:center;gap:12px;"><div style="width:52px;height:1px;background:var(--gold);"></div><span style="font-size:10px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.4);">Tecnologia</span></div>
+        <div style="display:flex;align-items:center;gap:12px;"><div style="width:68px;height:1px;background:var(--gold);"></div><span style="font-size:10px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.4);">Geoprocessamento</span></div>
+        <div style="display:flex;align-items:center;gap:12px;"><div style="width:44px;height:1px;background:var(--gold);"></div><span style="font-size:10px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.4);">Segurança do Trabalho</span></div>
+        <div style="display:flex;align-items:center;gap:12px;"><div style="width:80px;height:1px;background:var(--gold2);"></div><span style="font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--gold2);">Excelência</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="cta">
+  <div class="section-label">Contato</div>
+  <h2 class="section-title" style="color:#fff;">Vamos conversar<br>sobre o seu <em>projeto</em></h2>
+  <p class="cta-sub">Estamos prontos para apresentar como a Aretê Engenharia pode assumir o gerenciamento completo da sua próxima obra de saneamento.</p>
+  <a href="mailto:contato@areteengenharia.com.br" class="cta-btn">Entrar em contato</a>
+</section>
+
+<footer>
+  <div class="footer-logo">
+    <svg width="28" height="28" viewBox="0 0 40 40" fill="none"><polygon points="20,4 36,34 4,34" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2" stroke-linejoin="round"/><line x1="12" y1="24" x2="28" y2="24" stroke="#d4af50" stroke-width="2" stroke-linecap="round"/><circle cx="20" cy="18" r="2.5" fill="#d4af50"/></svg>
+    <span class="footer-name">ARETÊ <span>ENGENHARIA</span></span>
+  </div>
+  <span class="footer-tagline">ἀρετή — excelência</span>
+  <span class="footer-copy">© 2025 · Todos os direitos reservados</span>
+</footer>
+
+<script>
+try {
+  const reveals = document.querySelectorAll('.reveal');
+  reveals.forEach(el => el.classList.add('will-animate'));
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => observer.observe(el));
+  document.querySelectorAll('.services-grid .service-card, .partners-grid .partner-card, .tech-grid .tech-card, .about-stats .stat-card').forEach((el, i) => {
+    el.style.transitionDelay = i * 80 + 'ms';
+  });
+} catch(e) {
+  document.querySelectorAll('.reveal').forEach(el => el.classList.remove('will-animate'));
+}
+</script>
+</body>
+</html>
